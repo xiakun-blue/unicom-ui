@@ -294,7 +294,8 @@
 
       // 渲染卡片
       const html = cards.map((card, index) => {
-        const dataPercent = (card.data.used / card.data.total * 100).toFixed(1);
+        const dataTotal = card.data.total || 1; // 避免除以0
+        const dataPercent = (card.data.used / dataTotal * 100).toFixed(1);
         const circumference = 2 * Math.PI * 70;
         const offset = circumference - (parseFloat(dataPercent) / 100) * circumference;
 
@@ -323,7 +324,7 @@
                 <div class="data-label">已用流量 (GB)</div>
               </div>
               <div class="data-item">
-                <div class="data-value">${(card.data.total - card.data.used).toFixed(2)}</div>
+                <div class="data-value">${Math.max(0, card.data.total - card.data.used).toFixed(2)}</div>
                 <div class="data-label">剩余流量 (GB)</div>
               </div>
             </div>
@@ -352,7 +353,7 @@
       }, 100);
     }
 
-    // 超时检测
+    // 超时检测（30秒）
     setTimeout(() => {
       if (document.getElementById('content').classList.contains('loading')) {
         document.getElementById('content').innerHTML = `
@@ -363,7 +364,7 @@
           </div>
         `;
       }
-    }, 10000);
+    }, 30000);
   </script>
 </body>
 </html>
